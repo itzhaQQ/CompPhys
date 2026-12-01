@@ -11,5 +11,9 @@ dependencies:
   - jupyterlab
   - astropy
   - ipykernel
+  - ipywidgets
   - scipy
+  - torch
+  - torchvision
+
 prefix: /home/jaffar/miniforge3/envs/physics

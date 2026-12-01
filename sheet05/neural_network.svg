@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="774" height="580" viewBox="0 0 774 580" role="img" aria-labelledby="title desc">
+<title id="title">Example architecture: 1 → 8 → 4 → 1</title>
+<desc id="desc">Fully connected neural network with one input, eight and four hidden neurons, and one output.</desc>
+<rect x="5" y="7" width="764" height="568" rx="13" fill="#101010" stroke="#333333"/>
+<g stroke="#808080" stroke-opacity="0.34" stroke-width="2" fill="none">
+<line x1="92" y1="277" x2="280" y2="117"/>
+<line x1="92" y1="277" x2="280" y2="163"/>
+<line x1="92" y1="277" x2="280" y2="209"/>
+<line x1="92" y1="277" x2="280" y2="255"/>
+<line x1="92" y1="277" x2="280" y2="301"/>
+<line x1="92" y1="277" x2="280" y2="347"/>
+<line x1="92" y1="277" x2="280" y2="393"/>
+<line x1="92" y1="277" x2="280" y2="439"/>
+<line x1="280" y1="117" x2="494" y2="208"/>
+<line x1="280" y1="117" x2="494" y2="254"/>
+<line x1="280" y1="117" x2="494" y2="300"/>
+<line x1="280" y1="117" x2="494" y2="346"/>
+<line x1="280" y1="163" x2="494" y2="208"/>
+<line x1="280" y1="163" x2="494" y2="254"/>
+<line x1="280" y1="163" x2="494" y2="300"/>
+<line x1="280" y1="163" x2="494" y2="346"/>
+<line x1="280" y1="209" x2="494" y2="208"/>
+<line x1="280" y1="209" x2="494" y2="254"/>
+<line x1="280" y1="209" x2="494" y2="300"/>
+<line x1="280" y1="209" x2="494" y2="346"/>
+<line x1="280" y1="255" x2="494" y2="208"/>
+<line x1="280" y1="255" x2="494" y2="254"/>
+<line x1="280" y1="255" x2="494" y2="300"/>
+<line x1="280" y1="255" x2="494" y2="346"/>
+<line x1="280" y1="301" x2="494" y2="208"/>
+<line x1="280" y1="301" x2="494" y2="254"/>
+<line x1="280" y1="301" x2="494" y2="300"/>
+<line x1="280" y1="301" x2="494" y2="346"/>
+<line x1="280" y1="347" x2="494" y2="208"/>
+<line x1="280" y1="347" x2="494" y2="254"/>
+<line x1="280" y1="347" x2="494" y2="300"/>
+<line x1="280" y1="347" x2="494" y2="346"/>
+<line x1="280" y1="393" x2="494" y2="208"/>
+<line x1="280" y1="393" x2="494" y2="254"/>
+<line x1="280" y1="393" x2="494" y2="300"/>
+<line x1="280" y1="393" x2="494" y2="346"/>
+<line x1="280" y1="439" x2="494" y2="208"/>
+<line x1="280" y1="439" x2="494" y2="254"/>
+<line x1="280" y1="439" x2="494" y2="300"/>
+<line x1="280" y1="439" x2="494" y2="346"/>
+<line x1="494" y1="208" x2="686" y2="277"/>
+<line x1="494" y1="254" x2="686" y2="277"/>
+<line x1="494" y1="300" x2="686" y2="277"/>
+<line x1="494" y1="346" x2="686" y2="277"/>
+</g>
+<circle cx="92" cy="277" r="13" fill="#CA8D50"/>
+<circle cx="280" cy="117" r="13" fill="#4682B4"/>
+<circle cx="280" cy="163" r="13" fill="#4682B4"/>
+<circle cx="280" cy="209" r="13" fill="#4682B4"/>
+<circle cx="280" cy="255" r="13" fill="#4682B4"/>
+<circle cx="280" cy="301" r="13" fill="#4682B4"/>
+<circle cx="280" cy="347" r="13" fill="#4682B4"/>
+<circle cx="280" cy="393" r="13" fill="#4682B4"/>
+<circle cx="280" cy="439" r="13" fill="#4682B4"/>
+<circle cx="494" cy="208" r="13" fill="#4682B4"/>
+<circle cx="494" cy="254" r="13" fill="#4682B4"/>
+<circle cx="494" cy="300" r="13" fill="#4682B4"/>
+<circle cx="494" cy="346" r="13" fill="#4682B4"/>
+<circle cx="686" cy="277" r="13" fill="#CA8D50"/>
+<g font-family="system-ui, sans-serif" fill="#eeeeee">
+<text x="18" y="35" font-size="14">Example architecture: 1 → 8 → 4 → 1</text>
+<text x="92" y="510" text-anchor="middle" font-size="24">Input</text>
+<text x="280" y="510" text-anchor="middle" font-size="24">Hidden 1</text>
+<text x="494" y="510" text-anchor="middle" font-size="24">Hidden 2</text>
+<text x="686" y="510" text-anchor="middle" font-size="24">Output</text>
+<text x="18" y="559" font-size="13" fill="#bdbdbd">Illustrative fully connected neural network with two hidden layers of 8 and 4 neurons.</text></g></svg>
