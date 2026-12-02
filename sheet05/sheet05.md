@@ -98,7 +98,7 @@ $$
 **Concatenating** along `dim=0` adds rows:
 
 $$
-\operatorname{cat}(\textcolor{#398BE5}{A}, \textcolor{#DF9548}{B}) =
+\text{cat}(\textcolor{#398BE5}{A}, \textcolor{#DF9548}{B}) =
 \begin{pmatrix}
 \textcolor{#398BE5}{1} & \textcolor{#398BE5}{2} \\
 \textcolor{#398BE5}{3} & \textcolor{#398BE5}{4} \\
