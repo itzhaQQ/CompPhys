@@ -8,10 +8,13 @@
 - additionally supports automatic differentiation and computation accelerators (GPUs)
 
 Example of a 2-dim tensor: 
-$$A = \begin{pmatrix}
+
+$$
+A = \begin{pmatrix}
  1&2  \\
  3&4 
-\end{pmatrix}$$
+\end{pmatrix}
+$$
 
 creatable using 
 ```python
@@ -41,6 +44,7 @@ torch.rand(5, 5)
 #### (1.1.2) Reshaping and slicing
 
 Starting with 
+
 $$
 A = \begin{pmatrix}
 1 & 2 & 3 & 4 \\
@@ -49,14 +53,17 @@ A = \begin{pmatrix}
 13 & 14 & 15 & 16
 \end{pmatrix}
 $$
+
 which has a shape of `(4, 4)`
 Reshaping to `(2, 8)` would produce
+
 $$
 A' = \begin{pmatrix}
 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
 9 & 10& 11& 12& 13& 14& 15& 16 \\
 \end{pmatrix}
 $$
+
 **NOTICE** change of dimensions __not__ order.
 PyTorch uses the same indexing conventions as NumPy:
 
@@ -75,6 +82,7 @@ reshaped[:, -1] # Last column (negative for reverse)
 #### (1.1.3) Concatenating and stacking tensors
 
 Consider 
+
 $$
 A = \begin{pmatrix}
 \textcolor{#398BE5}{1}&\textcolor{#398BE5}{2} \\
@@ -86,7 +94,9 @@ B = \begin{pmatrix}
 \textcolor{#DF9548}{7}&\textcolor{#DF9548}{8}
 \end{pmatrix}
 $$
+
 **Concatenating** along `dim=0` adds rows:
+
 $$
 \operatorname{cat}(\textcolor{#398BE5}{A}, \textcolor{#DF9548}{B}) =
 \begin{pmatrix}
@@ -98,6 +108,7 @@ $$
 $$
 
 **Stacking** along `dim=2`works different because it creates a new dimension.
+
 $$
 \text{stack}(\textcolor{#398BE5}{A}, \textcolor{#DF9548}{B}) =
 \underbrace{
@@ -112,6 +123,7 @@ $$
 <img src="tensor_stacking.svg" >
 
 So for each position $(i,j)$, the resulting tensor contains a pair:
+
 $$
 S_{ij0} = A_{ij},\quad S_{ij1} = B_{ij}
 $$
@@ -127,7 +139,10 @@ $$
 <img src="neural_network.svg" >
 
 Each fully connected layer performs a linear transformation:
-$$\boxed{\mathbf{y}=W\mathbf{x}+\mathbf{b}}$$
+
+$$
+\boxed{\mathbf{y}=W\mathbf{x}+\mathbf{b}}
+$$
 
 where:
 - $W$ - weight matrix (learnable)
@@ -136,7 +151,10 @@ where:
 - $y$ - output (transformed)
 
 A nonlinear activation function is applied after each hidden layer:
-$$\boxed{\mathbf{h}=\sigma(W\mathbf{x}+\mathbf{b})}$$
+
+$$
+\boxed{\mathbf{h}=\sigma(W\mathbf{x}+\mathbf{b})}
+$$
 
 The activation function $\sigma$ is necessary because stacking linear layers without nonlinear activation functions would be similar to single affine transformation.
 
@@ -151,9 +169,11 @@ Common activation functions:
 #### (1.2.1) What is a neural network doing?
 
 Suppose we want to approximate a function 
+
 $$
 f(x) = \sin^2(x)+cos(x)
 $$
+
 In ordinary programming we simply implement the equation.
 Now if we don't have the equation but only the measurements:
 |Input $x$|Measured output $y$|
@@ -182,9 +202,11 @@ Interestingly we never tell the neural network the original function or that it 
 
 A neuron takes one or more numbers, multiplies them by *weights*, adds a *bias* and possibly applies an *activation function*.
 E.g. a neuron that receives only one number $x$. It calculates 
+
 $$
 \boxed{z = wx+b}
 $$
+
 where:
 - $x$ - input
 - $w$ - weight
@@ -192,9 +214,11 @@ where:
 - $z$ - result
 
 Given for example 
+
 $$
 x=2,\quad w=3,\quad b=1
 $$
+
 The neuron calculates $z=7$.
 Weights and biases are both parameters that the network can adjust while learning:
 - weight $w$ determines how strongly an input influences the output
@@ -205,38 +229,50 @@ Weights and biases are both parameters that the network can adjust while learnin
 - simple neuron can only represent a straight line.
 - even if we put several linear transformations after another, result is still an affine (linear) function
 E.g.: 
+
 $$
 z_1 = w_1 x+b
 $$
+
 followed by
+
 $$
 z_2 = w_2 z_1+b
 $$
+
 gives
+
 $$
 \begin{aligned}
 z_2 &= w_2(w_1 x+b_1)+b_2\\
 &=(w_2 w_1)x + (w_2b_1+b_2)
 \end{aligned}
 $$
+
 which still is of the form $z = wx+b$.
 To approximate curved and complicated functions, we introduce nonlinearity.
 E.g. `Tanh` calculates 
+
 $$
 \boxed{a=\tanh(z)}
 $$
+
 A neuron with an activation function therefore calculates
+
 $$
 a = \sigma (wx+b)
 $$
+
 where $\sigma$ is the chosen activation function.
 
 #### (1.2.4) Layers and multiple neurons
 Instead of only one neuron, we can have several neurons calculate different transformations of the same input -> group of neurons form a **layer**
 E.g. our network has the architecture
+
 $$
 \boxed{1\rightarrow 8\rightarrow 4\rightarrow 1}
 $$
+
 What happens:
 1. **Input** - provide one number, e.g. $x=0.5$ 
 2. **Hidden Layer 1** - eight neurons each calculate a different transformation of x. Each have their own weight and bias, so they can react differently to input
@@ -244,6 +280,7 @@ What happens:
 4. **Output** - last neuron combines four values to produce one prediction
 
 or mathematically:
+
 $$
 \begin{aligned}
     h_1 &= \tanh(W_1 x+b_1) \\
@@ -251,6 +288,7 @@ $$
     y &= W_3 h_2 + b_3
 \end{aligned}
 $$
+
 $W$ is here now a matrix because each layer contains several neurons.
 
 #### (1.2.5) How does a neural network learn?
@@ -265,41 +303,53 @@ model = NeuralNetwork(
 ```
 PyTorch initializes its weights and biases with random values -> network produces arbitrary predictions
 E.g. we give it $x=0$. For our target function
+
 $$
 f(0) = \sin^2(0) + cos(0) = 1.
 $$
+
 But suppose our network predicts
+
 $$
 y_\text{pred} = 0.3
 $$
+
 We want to teach the network that its prediction should be closer to 1.
 
 **<u>Step A - Calculate the error</u>**
 We define a *loss function* measuring how incorrect the prediction is.
 For regression, a common choice is the squared error:
+
 $$
 L = (y_\text{pred} - y_\text{true})^2
 $$
+
 For our example: $L = (0.3 - 1)^2 = 0.49$
 The goal of the training is to minimize this loss over the training data.
 
 **<u>Step B - Calculate gradients</u>**
 The loss depends on the network's weights and biases:
+
 $$
 L = L(w_1, w_2, \dots, b_1, b_2, \dots)
 $$
+
 PyTorch calculates the derivatives
+
 $$
 \frac{\partial L}{\partial w_i},\quad \frac{\partial L}{\partial b_i}
 $$
+
 These gradients tell us how changing each parameter would affect the loss.
 
 **<u>Step C - Update parameters</u>**
 A simple optimization method is gradient descent.
 It updates a weight according to 
+
 $$
 \boxed{w_\text{new} = w_\text{old} - \eta \frac{\partial L}{\partial w}}
 $$
+
 where $\eta$ is the learning rate, minus because we move in the direction that locally decreases the loss.
 (Similar to minimizing a potential -> gradients tell which direction leads downhill)
 
@@ -380,11 +430,14 @@ model = NeuralNetwork(
 )
 ```
 creates the architecture:
+
 $$
 \boxed{1\rightarrow8\rightarrow4\rightarrow1}
 $$
+
 with two hidden layers, containing 8 and 4 neurons.
 The corresponding transformations are:
+
 $$
 \begin{aligned}
 \mathbf{h}_1 &= \tanh(W_1x+\mathbf{b}_1),\\
