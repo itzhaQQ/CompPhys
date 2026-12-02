@@ -188,7 +188,7 @@ We do that with the help of a neural network:
 ```mermaid
 ---
 config:
-  theme: dark
+  theme: redux-dark
 ---
 flowchart LR
     A(["Input<br>x=1"])
@@ -357,15 +357,21 @@ where $\eta$ is the learning rate, minus because we move in the direction that l
 ```mermaid
 ---
 config:
-  theme: dark
+  flowchart:
+    curve: linear
+    nodeSpacing: 20
+    rankSpacing: 25
+    wrappingWidth: 500
+    minNodeWidth: 400
+    theme: redux-dark
 ---
-flowchart LR
-    A(Input training data x)
-    B[["Forward pass<br>Network produces prediction"]]
-    C[["Calculate loss<br>Compare prediction with correct result"]]
-    D[["Backpropagation<br>Calculate gradients of the loss"]]
-    E(Optimizer updates weights and biases)
-    A --> B --> C --> D --> E -->|repeat| A
+flowchart TD
+    A(<b>Input</b><br>Training data x)
+    B[["<b>Forward pass</b><br>Network produces prediction"]]
+    C[["<b>Calculate loss</b><br>Compare prediction with correct result"]]
+    D[["<b>Backpropagation</b><br>Calculate gradients of the loss"]]
+    E(<b>Optimizer</b><br>Updates weights and biases)
+    A --> B --> C --> D --> E -.->|repeat| A
 ```
 After enough successful training iterations, the network ideally learns parameters that approximate the underlying function well.
 
@@ -518,6 +524,159 @@ tensor([[-0.4510]], grad_fn=<AddmmBackward0>)
     - computing gradients through backpropagation
     - updating parameters with optimizer
 
+## (2) Task 2: Training a Neural Network
+
+### (2.1) Creating Dataset
+
+Imagine 5 input values
+
+$$
+X = \{ -2, -1, 0, 1, 2 \}
+$$
+
+We calculate their corresponding outputs with our target function
+
+$$
+y_i = \sin^2(x_i) + \cos(x_i)
+$$
+
+which gives us the following training examples:
+
+|Input $x_i$|Target $y_i$|
+|---:|---:|
+|$-2$|$0.4107$|
+|$-1$|$1.2484$|
+|$0$|$1.0000$|
+|$1$|$1.2484$|
+|$2$|$0.4107$|
+
+Each input is associated with one target value.
+The neural networks job is to learn the mapping:
+
+$$
+x_i \rightarrow y_i
+$$
+
+#### (2.1.1) PyTorch Dataset
+
+A `Dataset` is a Python object that organizes training examples and lets PyTorch retrieve individual samples.
+Create own class by inheriting from `torch.utils.data.Dataset`
+
+```python
+from torch.utils.data import Dataset
+
+class CustomDataset(Dataset):
+    ...
+```
+This is similar to how `NeuralNetwork(nn.Module)` is created and the class needs five methods:
+|Method|Job|
+|---|---|
+|`__init__(self, X)`|Store inputs and calc targets|
+|`__getitem__(self, idx)`|Return sample at index `idx`|
+|`__len__(self)`|Return total number of samples|
+|`get_full(self)`|Return all inputs and targets|
+|`true_fn(self)`|Calculate $\sin^2+\cos$ for stored inputs|
+
+#### (2.1.2) Batching and shuffling
+
+Batching and shuffling are operations performed by a `DataLoader`, not by the `Dataset` class.
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: linear
+    nodeSpacing: 50
+    rankSpacing: 35
+    wrappingWidth: 200
+    minNodeWidth: 200
+    theme: redux-dark
+---
+flowchart TD
+
+    %% Dataset
+    subgraph DS ["<b>CustomDataset</b><br/>Contains the input-target pairs"]
+        direction LR
+        S1["(x₁, y₁)"] ~~~ S2["(x₂, y₂)"] ~~~ S3["(x₃, y₃)"] ~~~ S4["(x₄, y₄)"]
+    end
+
+    %% DataLoader
+    DL["<b>DataLoader</b><br/>Shuffles samples and groups them into batches"]
+
+    B1["<b>Batch 1</b><br/>2 samples"]  
+    B2["<b>Batch 2</b><br/>2 samples"]
 
 
+    %% Neural network
+    NN["Passed through the neural network"]
 
+    %% Connections
+    DS --> DL --> B1 & B2 --> NN
+```
+
+It can be created like this 
+```python
+from torch.utils.data import DataLoader
+
+dataloader = DataLoader(
+    dataset,
+    batch_size=32, # dataloader provides groups of 32 random samples
+    shuffle=True
+)
+```
+
+### (2.2) Training the Neural Network
+
+Until this point we should have
+- `CustomDataset` providing pairs $x_i, y_i$
+- `NeuralNetwork` that calculates predictions $y_\text{pred}$
+- Target function $y(x) = sin^2 + cos(x)$
+
+We are still missing the training algorithm, which adjusts network's weights and biases to minimize prediction errors.
+
+#### (2.2.1) Training loop
+
+```mermaid
+---
+config:
+  flowchart:
+    curve: linear
+    nodeSpacing: 20
+    rankSpacing: 25
+    wrappingWidth: 500
+    minNodeWidth: 400
+    theme: redux-dark
+---
+flowchart TD
+
+    A["<b>1. Reset old gradients</b><br/><code>optimizer.zero_grad()</code>"]
+
+    B("<b>2. Forward pass</b><br/><code>predictions = model(inputs)</code>")
+
+    C("<b>3. Calculate the loss</b><br/>Compare predictions with targets using mean squared error.")
+
+    D("<b>4. Backpropagation</b><br/><code>loss.backward()</code>")
+
+    E["<b>5. Update parameters</b><br/><code>optimizer.step()</code>"]
+
+    %% Connections
+    A --> B --> C --> D --> E
+    E -.->|Next batch| A
+```
+For the loss function we use the **mean squared error:**
+
+$$
+\boxed{ L = \frac{1}{N}\sum_{i=1}^{N} \left( y_{\text{pred},i} - y_{\text{true},i} \right)^2 }
+$$
+
+or in PyTorch 
+```python
+criterion = nn.MSELoss()
+```
+
+For the optimizer we use **Adam:**
+```python
+optimizer = torch.optim.Adam(model.parameters(), lr=0.001)
+```
+
+its responsible for updating the 1153 trainable parameters using the gradients calculated during backpropagation. The `lr` argument is the learning rate and controls the scale of parameter updates.
