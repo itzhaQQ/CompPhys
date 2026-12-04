@@ -1,0 +1,2 @@
+This notebook is gonna take some time to execute if u execute all cells so beware.
+Since Task 2c asked to compare that cells takes about 5-7 mins (comparing some configs) and the whole notebook takes 9-11 min (maybe get a coffee)
